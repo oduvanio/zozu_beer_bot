@@ -18,7 +18,7 @@ export function getBotReply(inputData, userState) {
     };
   }
 
-  if (text === 'Самогон') {
+  if (text === 'самогон') {
     return {
       replyText: 'Хорошо, ты выбрал самогон. Вот что я пока могу тебе предложить по этой теме.',
       dbText: 'Выбрано меню самогон',
@@ -39,7 +39,7 @@ export function getBotReply(inputData, userState) {
     };
   }
 
-  if (text === 'Пиво') {
+  if (text === 'пиво') {
     return {
       replyText: 'Хорошо, ты выбрал пиво. Вот что я пока могу тебе предложить по этой теме.',
       dbText: 'Выбрано меню пиво',
