@@ -1,14 +1,14 @@
 // worker.js
 
-import { sendMessage } from './src/telegramApi.js';
-import { getBotReply } from './src/botLogic.js';
+import { sendMessage } from './telegramApi.js';
+import { getBotReply } from './botLogic.js';
 import { 
   upsertUser, 
   saveUserMessage, 
   saveBotMessage, 
   getUserState, 
   updateUserState 
-} from './src/database.js';
+} from './database.js';
 
 export default {
   async fetch(request, env) {
