@@ -74,3 +74,30 @@ export async function saveBotMessage(supabaseUrl, supabaseKey, userId, text) {
     console.error('Ошибка сохранения ответа бота:', await response.text());
   }
 }
+
+// Получить текущее состояние пользователя
+export async function getUserState(supabaseUrl, supabaseKey, userId) {
+  const url = `${supabaseUrl}/rest/v1/users?id=eq.${userId}&select=state`;
+  const response = await fetch(url, {
+    headers: {
+      'apikey': supabaseKey,
+      'Authorization': `Bearer ${supabaseKey}`
+    }
+  });
+  const data = await response.json();
+  return data[0]?.state || { step: 'idle' };
+}
+
+// Обновить состояние пользователя
+export async function updateUserState(supabaseUrl, supabaseKey, userId, newState) {
+  const url = `${supabaseUrl}/rest/v1/users?id=eq.${userId}`;
+  await fetch(url, {
+    method: 'PATCH',
+    headers: {
+      'apikey': supabaseKey,
+      'Authorization': `Bearer ${supabaseKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ state: newState })
+  });
+}
