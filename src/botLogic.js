@@ -3,6 +3,9 @@ import { getDistillationLogic } from './distillation.js';
 export function getBotReply(inputData, userState) {
   const text = typeof inputData === 'string' ? inputData.toLowerCase() : '';
 
+  console.log('input data', inputData);
+  console.log('text', text);
+
   if (inputData === '/start' || (typeof inputData === 'object' && inputData.action === 'start')) {
     return {
       replyText: 'Привет! Я бот, который поможет тебе в варке пива или приготовлении самогона. Выбирай свой путь и мы по шагам пройдем с тобой и всё рассчитаем.',
