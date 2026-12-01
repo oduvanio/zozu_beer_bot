@@ -79,8 +79,18 @@ export default {
         });
       }
 
+      // --- ОТЛАДКА ---
+      console.log('=== ВХОД В ЛОГИКУ ===');
+      console.log('inputForLogic:', JSON.stringify(inputForLogic));
+      console.log('userState:', JSON.stringify(userState));
+
       // 6. Вызываем бизнес-логику, передавая ей ввод пользователя и его состояние
       const reply = getBotReply(inputForLogic, userState);
+
+      // --- ОТЛАДКА ---
+      console.log('=== ОТВЕТ ОТ ЛОГИКИ ===');
+      console.log('replyText:', reply.replyText);
+      console.log('keyboard:', JSON.stringify(reply.keyboard));
 
       // 7. Обновляем состояние в БД, если логика вернула новый шаг (newState)
       if (reply.newState) {
