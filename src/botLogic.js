@@ -29,9 +29,9 @@ export function getBotReply(inputData, userState) {
         inline_keyboard: [
           [
             { text: 'Разбавить сырец до нужного градуса', callback_data: JSON.stringify({ action: 'start_dilution', label: 'Разбавить сырец' }) },
-            { text: 'Рассчитать объем голов при второй перегонке' },
-            { text: 'Узнать объемную долю спирта по показаниям рефрактометра' },
-            { text: 'Вернутся в начало', callback_data: '/start' }
+            { text: 'Рассчитать объем голов при второй перегонке', callback_data: JSON.stringify({ action: 'heads_calc', label: 'Расчёт голов' }) },
+            { text: 'Узнать объемную долю спирта по показаниям рефрактометра', callback_data: JSON.stringify({ action: 'refractometer', label: 'Рефрактометр' }) },
+            { text: 'Вернутся в начало', callback_data: JSON.stringify({ action: '/start', label: 'В начало' }) }
           ]
         ],
       },
@@ -46,9 +46,9 @@ export function getBotReply(inputData, userState) {
       keyboard: {
         inline_keyboard: [
           [
-            { text: 'Вернутся в начало', callback_data: '/start' },
-            { text: 'Посмотреть основные температурные паузы и их время' },
-            { text: 'Посмотреть рецепты уже сваренного ранее пива' }
+            { text: 'Вернутся в начало', callback_data: JSON.stringify({ action: '/start', label: 'В начало' }) },
+            { text: 'Посмотреть основные температурные паузы и их время', callback_data: JSON.stringify({ action: 'view_pauses_temp', label: 'Температурные паузы' }) },
+            { text: 'Посмотреть рецепты уже сваренного ранее пива', callback_data: JSON.stringify({ action: 'view_receptions', label: 'Рецепты пива' }) }
           ]
         ],
       },
