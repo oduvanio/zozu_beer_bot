@@ -27,10 +27,10 @@ export function getBotReply(inputData, userState) {
       dbText: 'Выбрано меню самогон',
       keyboard: {
         inline_keyboard: [
-          [{ text: 'Разбавить сырец до нужного градуса', callback_data: JSON.stringify({ action: 'start_dilution', label: 'Разбавить сырец' }) }],
-          [{ text: 'Рассчитать объем голов при второй перегонке', callback_data: JSON.stringify({ action: 'heads_calc', label: 'Расчёт голов' }) }],
-          [{ text: 'Узнать объемную долю спирта по рефрактометру', callback_data: JSON.stringify({ action: 'refractometer', label: 'Рефрактометр' }) }],
-          [{ text: 'Вернутся в начало', callback_data: JSON.stringify({ action: '/start', label: 'В начало' }) }]
+          [{ text: 'Разбавить сырец', callback_data: JSON.stringify({ a: 'dilute' }) }],
+          [{ text: 'Расчёт голов', callback_data: JSON.stringify({ a: 'heads' }) }],
+          [{ text: 'Рефрактометр', callback_data: JSON.stringify({ a: 'refract' }) }],
+          [{ text: 'В начало', callback_data: JSON.stringify({ a: 'start' }) }]
         ],
       },
       newState: userState,
@@ -43,9 +43,9 @@ export function getBotReply(inputData, userState) {
       dbText: 'Выбрано меню пиво',
       keyboard: {
         inline_keyboard: [
-          [{ text: 'Вернутся в начало', callback_data: JSON.stringify({ action: '/start', label: 'В начало' }) }],
-          [{ text: 'Основные температурные паузы и их время', callback_data: JSON.stringify({ action: 'view_pauses_temp', label: 'Температурные паузы' }) }],
-          [{ text: 'Рецепты уже сваренного ранее пива', callback_data: JSON.stringify({ action: 'view_receptions', label: 'Рецепты пива' }) }]
+          [{ text: 'В начало', callback_data: JSON.stringify({ a: 'start' }) }],
+          [{ text: 'Температурные паузы', callback_data: JSON.stringify({ a: 'pauses' }) }],
+          [{ text: 'Рецепты пива', callback_data: JSON.stringify({ a: 'receptions' }) }]
         ],
       },
       newState: userState,

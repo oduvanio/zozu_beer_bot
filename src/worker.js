@@ -36,21 +36,25 @@ export default {
         chatId = callbackQuery.message.chat.id;
         user = callbackQuery.from;
         callbackQueryId = callbackQuery.id;
-
-         // --- ЛОГ ---
-          console.log('Пришло нажатие кнопки:', callbackQuery.data);
-          // -----------
         
         // Пытаемся распарсить JSON, если не получается — оставляем как строку
         try {
           inputForLogic = JSON.parse(callbackQuery.data);
         } catch (e) {
-          inputForLogic = callbackQuery.data; // Это строка, например '/start'
+          inputForLogic = callbackQuery.data;
         }
         
         // В историю БД пишем человеческий текст из label
         if (typeof inputForLogic === 'object' && inputForLogic !== null) {
-          textForDb = `[Кнопка] ${inputForLogic.label || inputForLogic.action}`;
+          const actionMap = {
+            'dilute': 'Разбавить сырец',
+            'heads': 'Расчёт голов',
+            'refract': 'Рефрактометр',
+            'start': 'В начало',
+            'pauses': 'Температурные паузы',
+            'receptions': 'Рецепты пива',
+          };
+          textForDb = `[Кнопка] ${actionMap[inputForLogic.a] || 'Неизвестное действие'}`;
         } else {
           textForDb = `[Кнопка] ${inputForLogic}`;
         }

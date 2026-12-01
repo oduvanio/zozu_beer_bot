@@ -12,7 +12,7 @@ export function getDistillationLogic(input, userState) {
   const text = typeof input === 'string' ? input.trim() : '';
 
   // Шаг 0: Пользователь нажал кнопку "Разбавить сырец"
-  if (input.action === 'start_dilution') {
+  if (input.a === 'dilute') {
     return {
       replyText: 'Введи текущую крепость твоего сырца в % (например, 75):',
       dbText: '[Кнопка] Разбавить сырец',
