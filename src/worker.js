@@ -37,11 +37,19 @@ export default {
         user = callbackQuery.from;
         callbackQueryId = callbackQuery.id;
         
-        // Парсим JSON из callback_data (например, { action: 'start_dilution', label: 'Разбавить сырец' })
-        inputForLogic = JSON.parse(callbackQuery.data);
+        // Пытаемся распарсить JSON, если не получается — оставляем как строку
+        try {
+          inputForLogic = JSON.parse(callbackQuery.data);
+        } catch (e) {
+          inputForLogic = callbackQuery.data; // Это строка, например '/start'
+        }
         
         // В историю БД пишем человеческий текст из label
-        textForDb = `[Кнопка] ${inputForLogic.label || inputForLogic.action}`;
+        if (typeof inputForLogic === 'object' && inputForLogic !== null) {
+          textForDb = `[Кнопка] ${inputForLogic.label || inputForLogic.action}`;
+        } else {
+          textForDb = `[Кнопка] ${inputForLogic}`;
+        }
       } 
       else {
         // Игнорируем другие типы обновлений (например, редактирование сообщений)
