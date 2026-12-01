@@ -36,6 +36,10 @@ export default {
         chatId = callbackQuery.message.chat.id;
         user = callbackQuery.from;
         callbackQueryId = callbackQuery.id;
+
+         // --- ЛОГ ---
+          console.log('Пришло нажатие кнопки:', callbackQuery.data);
+          // -----------
         
         // Пытаемся распарсить JSON, если не получается — оставляем как строку
         try {
