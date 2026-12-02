@@ -5,10 +5,6 @@ export async function sendMessage(token, chatId, text, replyMarkup = null) {
   if (replyMarkup) {
     body.reply_markup = replyMarkup;
   }
-
-  // --- ЛОГ ---
-  console.log('Отправляем в Telegram:', JSON.stringify(body));
-  // -----------
   
   const response = await fetch(url, {
     method: 'POST',
@@ -17,10 +13,6 @@ export async function sendMessage(token, chatId, text, replyMarkup = null) {
   });
 
   const resData = await response.json();
-
-  // --- ЛОГ ---
-  console.log('Ответ Telegram:', JSON.stringify(resData));
-  // -----------
   
   return resData;
 }
