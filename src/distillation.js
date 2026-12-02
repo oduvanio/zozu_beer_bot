@@ -1,7 +1,7 @@
 import { alcoholTable } from './alcohol-table.js';
 
 export function calculateWater(strength, temperature, volume, targetStrength) {
-  const strengthCorrection = alcoholTable[temperature][strength];
+  const strengthCorrection = alcoholTable.get(temperature).get(strength);
   const volumeInMl = volume * 100;
   return Math.ceil(strengthCorrection/targetStrength * volumeInMl - volumeInMl) / 100;
 }
@@ -51,7 +51,7 @@ export function getDistillationLogic(input, userState) {
       };
     }
     return {
-      replyText: `Принято: температура сырца ${temperature} градусов. Ваша крепость с поправкой по температуре составляет ${alcoholTable[temperature][userState.strength]}%. Теперь введите текущий объем сырца в литрах (например, 10.5):`,
+      replyText: `Принято: температура сырца ${temperature} градусов. Ваша крепость с поправкой по температуре составляет ${alcoholTable.get(temperature).get(userState.strength)}%. Теперь введите текущий объем сырца в литрах (например, 10.5):`,
       dbText: `Температура сырца: ${temperature}`,
       keyboard: null,
       newState: { step: 'waiting_for_volume', strength: userState.strength, temperature }
@@ -70,7 +70,7 @@ export function getDistillationLogic(input, userState) {
       };
     }
     return {
-      replyText: `Принято: объем сырца ${volume} литров. Текущая крепость с поправкой по температуре составляет ${alcoholTable[userState.temperature][userState.strength]}%.  Теперь введите крепость, которую хотите получить (от 4 до ${alcoholTable[userState.temperature][userState.strength]}):`,
+      replyText: `Принято: объем сырца ${volume} литров. Текущая крепость с поправкой по температуре составляет ${alcoholTable.get(userState.temperature).get(userState.strength)}%.  Теперь введите крепость, которую хотите получить (от 4 до ${alcoholTable.get(userState.temperature).get(serState.strength)}):`,
       dbText: `Объем сырца: ${volume}`,
       keyboard: null,
       newState: { step: 'waiting_for_target_strength', strength: userState.strength, temperature: userState.temperature, volume }
@@ -80,9 +80,9 @@ export function getDistillationLogic(input, userState) {
   // Шаг 4: Ждем целевую крепость, считаем, показываем результат
   if (step === 'waiting_for_target_strength') {
     const targetStrength = parseFloat(text);
-    if (isNaN(targetStrength) || targetStrength < 4 || targetStrength > alcoholTable[userState.temperature][userState.strength]) {
+    if (isNaN(targetStrength) || targetStrength < 4 || targetStrength > alcoholTable.get(userState.temperature).get(userState.strength)) {
       return {
-        replyText: `Пожалуйста, введите положительное число от 4 до ${alcoholTable[userState.temperature][userState.strength]}:`,
+        replyText: `Пожалуйста, введите положительное число от 4 до ${alcoholTable.get(userState.temperature).get(userState.strength)}:`,
         dbText: `Ошибка ввода целевой крепости: ${text}`,
         keyboard: null,
         newState: userState
@@ -96,8 +96,8 @@ export function getDistillationLogic(input, userState) {
 
     // Сбрасываем состояние обратно в idle после завершения
     return {
-      replyText: `Чтобы разбавить ${volume} л сырца крепостью ${alcoholTable[temperature][strength]}% до ${targetStrength}%, тебе нужно добавить **${water} л воды**. 🧪`,
-      dbText: `Расчет: ${volume}л крепостью ${alcoholTable[temperature][strength]}% разбавлен до ${targetStrength}%. Воды: ${water}л`,
+      replyText: `Чтобы разбавить ${volume} л сырца крепостью ${alcoholTable.get(temperature).get(strength)}% до ${targetStrength}%, тебе нужно добавить **${water} л воды**. 🧪`,
+      dbText: `Расчет: ${volume}л крепостью ${alcoholTable.get(temperature).get(strength)}% разбавлен до ${targetStrength}%. Воды: ${water}л`,
       keyboard: {
         keyboard: [[{ text: 'Самогон' }]],
         resize_keyboard: true
