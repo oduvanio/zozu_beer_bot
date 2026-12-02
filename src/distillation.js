@@ -70,7 +70,7 @@ export function getDistillationLogic(input, userState) {
       };
     }
     return {
-      replyText: `Принято: объем сырца ${volume} литров. Текущая крепость с поправкой по температуре составляет ${alcoholTable.get(userState.temperature).get(userState.strength)}%.  Теперь введите крепость, которую хотите получить (от 4 до ${alcoholTable.get(userState.temperature).get(serState.strength)}):`,
+      replyText: `Принято: объем сырца ${volume} литров. Текущая крепость с поправкой по температуре составляет ${alcoholTable.get(userState.temperature).get(userState.strength)}%.  Теперь введите крепость, которую хотите получить (от 4 до ${alcoholTable.get(userState.temperature).get(userState.strength)}):`,
       dbText: `Объем сырца: ${volume}`,
       keyboard: null,
       newState: { step: 'waiting_for_target_strength', strength: userState.strength, temperature: userState.temperature, volume }
